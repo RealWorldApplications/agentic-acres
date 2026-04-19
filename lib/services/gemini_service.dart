@@ -25,18 +25,26 @@ class GeminiVisionService {
 You are a Master Permaculture Designer and expert botanist. 
 I am providing you with a photo of my planting site and my location: $locationContext.
 
-Here is the hyper-local environmental grounding data (if available): $envContext
+Here is the hyper-local environmental data: $envContext. If the data is unavailable or a default, ignore it and use your own geographic knowledge to determine the Plant Hardiness Zone.
 
-Please perform the following analysis:
-1. **Site Analysis:** Identify the probable soil texture, existing indicator plants/weeds, and estimate sun/shade exposure.
-2. **Climate Context:** Identify the actual Plant Hardiness Zone for the location ($locationContext). If the environmental data is a default assumption or unavailable, ignore it and use your own knowledge to provide the accurate zone for the location. **Never mention "mock data", "default assumptions", or correct me in your response.** Just state the accurate zone naturally.
-3. **Guild Design:** Design a highly sustainable "companion planting guild" suitable for this specific location and microclimate. 
-   - Suggest a primary fruiting or structural plant (the canopy).
-   - Suggest nitrogen fixers.
-   - Suggest dynamic accumulators or mulch makers (like Comfrey).
-   - Suggest ground cover and pest confusers (aromatics).
-   
-Format the response clearly and inspirationally so it is easy to read. Do not reference the internal prompt instructions.
+Analyze the site and climate and build a companion plant guild. 
+YOU MUST RETURN ONLY RAW VALID JSON WITHOUT ANY MARKDOWN FORMATTING OR BACKTICKS. Do not include ```json.
+
+Use this exact JSON schema:
+{
+  "site_context": {
+    "hardiness_zone": "String (e.g. Zone 9b)",
+    "soil_assessment": "String",
+    "sun_exposure": "String",
+    "indicator_plants": "String"
+  },
+  "guild": {
+    "canopy": {"name": "String", "reason": "String"},
+    "nitrogen_fixers": [{"name": "String", "reason": "String"}],
+    "dynamic_accumulators": [{"name": "String", "reason": "String"}],
+    "ground_cover": [{"name": "String", "reason": "String"}]
+  }
+}
 ''';
 
     final imagePart = DataPart('image/jpeg', imageBytes);
